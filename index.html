@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zombi vs Mahalla</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #1f1f1f;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px #00ff88;
+    }
+    button {
+      background-color: #00ff88;
+      border: none;
+      padding: 15px 25px;
+      margin: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #00cc66;
+    }
+    .section {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧟 Zombi vs Mahalla</h1>
+    <p>Omadingni sinab ko'r: tirik qolasanmi?</p>
+
+    <button onclick="startGame()">🎮 O'yinni boshlash</button>
+
+    <div id="game-area" class="section" style="display:none;">
+      <h2>Zombi hujum qilmoqda!</h2>
+      <p>Siz nima qilasiz?</p>
+      <button onclick="attack()">⚔️ Hujum</button>
+      <button onclick="defend()">🛡 Himoya</button>
+      <button onclick="run()">🏃‍♂️ Qochish</button>
+    </div>
+
+    <div id="result" class="section"></div>
+
+    <div class="section">
+      <h3>🧾 Profil</h3>
+      <p><strong>Ism:</strong> Murodjon</p>
+      <p><strong>Daraja:</strong> 5</p>
+      <p><strong>XP:</strong> 1200</p>
+      <p><strong>HP:</strong> 80 / 100</p>
+      <p><strong>MahallaCoin:</strong> 240</p>
+    </div>
+
+    <div class="section">
+      <h3>🛒 Do'kon</h3>
+      <button onclick="buy('Qurol')">🔫 Qurol (100 MC)</button>
+      <button onclick="buy('Dori')">💊 Dori (50 MC)</button>
+      <button onclick="buy('Bonus')">✨ Bonus XP (150 MC)</button>
+    </div>
+
+    <div class="section">
+      <h3>📖 Zombi ensiklopediyasi</h3>
+      <ul>
+        <li><strong>Chalqancha</strong> – Kuch: 120 – "U eskidan siyosatchi edi..."</li>
+        <li><strong>Qorako‘z</strong> – Kuch: 90 – "Tez yuguradi, ammo kuchsizroq."</li>
+        <li><strong>Cho‘loq Boss</strong> – Kuch: 300 – "Har 10-darajada chiqadi."</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function startGame() {
+      document.getElementById("game-area").style.display = "block";
+    }
+    function attack() {
+      document.getElementById("result").innerText = "Siz zarba berdingiz! Zombi yiqildi!";
+    }
+    function defend() {
+      document.getElementById("result").innerText = "Siz himoyalandingiz! Zombi hujumi bekor bo‘ldi.";
+    }
+    function run() {
+      document.getElementById("result").innerText = "Siz qochishga muvaffaq bo‘ldingiz!";
+    }
+    function buy(item) {
+      document.getElementById("result").innerText = item + " sotib olindi!";
+    }
+  </script>
+</body>
+</html>
